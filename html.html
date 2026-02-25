@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My School Glass UI</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  min-height: 100vh;
+}
+
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 50px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  color: white;
+  position: sticky;
+  top: 0;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: yellow;
+}
+
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 50px;
+  color: white;
+}
+
+.hero-text {
+  animation: slideIn 1.5s ease;
+}
+
+.hero img {
+  width: 400px;
+  border-radius: 15px;
+  animation: float 3s infinite ease-in-out;
+}
+
+.hero button {
+  padding: 10px 20px;
+  margin-top: 20px;
+  border: none;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.hero button:hover {
+  background: white;
+  color: #1e3c72;
+}
+
+
+.glass-section {
+  margin: 40px;
+  padding: 40px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  color: white;
+  text-align: center;
+  animation: fadeUp 1.5s ease;
+}
+
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.2);
+  padding: 20px;
+  width: 250px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  transition: 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+
+.contact input,
+.contact textarea {
+  width: 300px;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+.contact button {
+  padding: 10px 25px;
+  background: white;
+  color: #1e3c72;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact button:hover {
+  background: #1e3c72;
+  color: white;
+}
+
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: white;
+}
+
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+.glass-section,
+.hero,
+.footer {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .bon {
+        flex-direction: column;
+        text-align: center;
+    }
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero img {
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .glass-section {
+    margin: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <h2>MySchool</h2>
+  <ul class="bon">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="home" class="hero">
+  <div class="hero-text">
+    <h1>Welcome To Our School</h1>
+    <p>Quality Education For Bright Future</p>
+    <button onclick="showMessage()">Explore Now</button>
+  </div>
+  <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7" alt="School">
+</section>
+
+<section id="about" class="glass-section">
+  <h2>About Us</h2>
+  <p>We provide modern education with experienced teachers and smart classrooms.</p>
+</section>
+
+<section id="services" class="glass-section">
+  <h2>Our Services</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Smart Classes</h3>
+      <p>Digital classrooms with modern technology.</p>
+    </div>
+    <div class="card">
+      <h3>Sports</h3>
+      <p>Indoor and outdoor sports facilities available.</p>
+    </div>
+    <div class="card">
+      <h3>Library</h3>
+      <p>Large collection of books and study material.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="glass-section contact">
+  <h2>Contact Us</h2>
+  <input type="text" id="name" placeholder="Your Name"><br>
+  <input type="email" id="email" placeholder="Your Email"><br>
+  <textarea id="message" placeholder="Your Message"></textarea><br>
+  <button onclick="submitForm()">Submit</button>
+</section>
+
+<footer class="footer">
+  <p>© 2026 MySchool | All Rights Reserved</p>
+</footer>
+
+<script>
+function showMessage() {
+  alert("Welcome to MySchool 🚀");
+}
+
+function submitForm() {
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+
+  if(name === "" || email === "") {
+    alert("Please fill all fields!");
+  } else {
+    alert("Form Submitted Successfully ✅");
+  }
+}
+
+
+
+window.addEventListener("load", function() {
+
+  const sections = [
+    document.getElementById("home"),
+    document.getElementById("about"),
+    document.getElementById("services"),
+    document.getElementById("contact"),
+    document.querySelector(".footer")
+  ];
+
+  sections.forEach((section, index) => {
+    setTimeout(() => {
+      section.classList.add("show");
+    }, index * 800); 
+  });
+
+});
+</script>
+
+</body>
+</html> 
